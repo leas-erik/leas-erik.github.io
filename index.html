@@ -320,6 +320,69 @@ details.more{margin-top:14px}
 .ttyline.done .sl i{transform:scale(1);opacity:1}
 .ttyline.done .sl i:nth-child(2){transition-delay:.12s}.ttyline.done .sl i:nth-child(3){transition-delay:.24s}.ttyline.done .sl i:nth-child(4){transition-delay:.36s}
 .ttyline.done .sl b{opacity:1;transition-delay:.55s}
+
+/* linha do tempo: caminho percorrido */
+.tl-fill{position:absolute;left:118px;top:8px;width:2px;height:0;background:linear-gradient(var(--blue-l),var(--blue));border-radius:2px;z-index:1;pointer-events:none}
+.tl-fill i{position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--blue-l);box-shadow:0 0 0 6px rgba(45,212,191,.18),0 0 18px rgba(45,212,191,.7)}
+.ev:after{z-index:2;transition:background .3s,transform .3s,box-shadow .3s}
+.ev.reach:after{background:var(--blue);transform:scale(1.15);box-shadow:0 0 0 5px rgba(14,159,142,.15)}
+.js .ev .col{opacity:0;transition:opacity .5s ease,transform .5s ease}
+.js .ev .col:nth-of-type(1){transform:translateX(-18px)}
+.js .ev .col:nth-of-type(2){transform:translateX(18px);transition-delay:.12s}
+.js .ev.reach .col{opacity:1;transform:none}
+.ev.reach .d{color:var(--blue)}
+/* dossiê como um arquivo de verdade */
+.explorer{margin-top:40px;background:#ECE8DD;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(20,32,30,.08)}
+.explorer-bar{display:flex;align-items:center;gap:8px;padding:12px 18px;background:#14201E;color:#B8C0CC;font:500 13px var(--mono)}
+.explorer-bar i{width:11px;height:11px;border-radius:50%;background:#3a3a44}
+.explorer-bar i:nth-child(1){background:#E5534B}.explorer-bar i:nth-child(2){background:#E8A33D}.explorer-bar i:nth-child(3){background:#2E9E5B}
+.explorer-bar .xpath{margin-left:12px;color:#F1F5F9}.explorer-bar .xpath b{color:var(--blue-l);font-weight:600}
+.explorer-bar .n{margin-left:auto;color:#8A93A3}
+.explorer .deliv{margin:0;padding:26px 22px 22px}
+.dv{border-radius:4px 16px 16px 16px;margin-top:14px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.dv:before{content:"";position:absolute;left:-1px;top:-15px;width:92px;height:16px;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:8px 10px 0 0}
+.dv:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,32,30,.10);border-color:#CFE7E2}
+.dv .k a:before{display:inline-block;font:800 10px var(--mono);letter-spacing:.04em;color:#fff;background:var(--blue-d);border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:1px;content:"LINK"}
+.dv .k a[href$=".pdf"]:before{content:"PDF";background:#B4321F}
+.dv .k a[href$=".md"]:before{content:"MD";background:#4A5552}
+.dv .k a[href$=".zip"]:before{content:"ZIP";background:#8A4B00}
+.dv .k a[href^="#"]:before{content:"↓";background:var(--blue)}
+.dv .k a:hover{background:#CDEDE7}
+.js .explorer .dv{opacity:0;transform:translateY(14px)}
+.js .explorer.open .dv{opacity:1;transform:none;transition:opacity .4s ease,transform .4s ease,box-shadow .2s,border-color .2s}
+.js .explorer.open .dv:hover{transform:translateY(-4px)}
+@media (max-width:900px){.tl-fill{display:none}.explorer-bar .n{display:none}}
+@media (prefers-reduced-motion:reduce){.js .ev .col,.js .explorer .dv{opacity:1;transform:none;transition:none}}
+
+/* dossiê como estante de fitas */
+.shelf-wrap{display:none}
+.js .shelf-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:stretch;padding:28px 24px 24px}
+.js .explorer .deliv{display:none}
+.cover{position:relative;border-radius:10px;padding:28px 26px 24px;background:#F6EFE0;border:1px solid #E2D6BC;box-shadow:0 18px 40px rgba(20,32,30,.14), inset 0 0 0 10px #FBF6EA;min-height:340px;display:flex;flex-direction:column;overflow:hidden}
+.cover:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--c1) 0 60px,var(--c2) 60px 120px,var(--c3) 120px 180px)}
+.cover .lbl{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c1);margin-top:8px}
+.cover h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+.cover p{color:var(--muted);font-size:15.5px}
+.cover .k{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:18px}
+.cover .k a,.cover .k span{font:700 13px var(--mono);text-decoration:none;border-radius:8px;padding:8px 12px;background:#fff;border:1px solid #E2D6BC;color:var(--ink)}
+.cover .k a:hover{border-color:var(--c1)}
+.cover .stamp{position:absolute;right:22px;top:26px;color:var(--c1)}
+.cover .no{position:absolute;right:20px;bottom:-18px;font:800 120px/1 'Plus Jakarta Sans',sans-serif;color:rgba(20,32,30,.05);pointer-events:none}
+.cover.swap{animation:coverIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes coverIn{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
+.shelf{position:relative;display:flex;align-items:flex-end;gap:5px;padding:10px 12px 0;overflow-x:auto;overflow-y:visible;border-bottom:14px solid #B98A5A;border-radius:4px;background:linear-gradient(#ECE8DD,#E5DFD1);min-height:360px;box-shadow:inset 0 -6px 12px rgba(0,0,0,.06)}
+.shelf:after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:4px;background:#8E6640}
+.tape{flex:0 0 auto;width:39px;height:300px;border:0;border-radius:4px 4px 2px 2px;cursor:pointer;position:relative;background:var(--bg);color:var(--fg);box-shadow:inset 3px 0 0 rgba(255,255,255,.18),inset -3px 0 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:0;font:inherit}
+.tape:nth-child(3n){height:282px}.tape:nth-child(4n+1){height:292px}
+.tape:hover,.tape:focus-visible{transform:translateY(-14px);outline:none}
+.tape.sel{transform:translateY(-26px)}
+.tape .sp{position:absolute;inset:14px 0 40px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:flex-start;white-space:nowrap;overflow:hidden}
+.tape .sp em{font-style:normal;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;max-height:100%}
+.tape .tag{position:absolute;left:6px;right:6px;bottom:10px;height:22px;border-radius:3px;background:rgba(255,255,255,.85);color:#14201E;font:800 10px/22px var(--mono);text-align:center}
+.shelf-wrap>*{min-width:0}
+.shelf-hint{font:600 12px var(--mono);color:var(--soft);letter-spacing:.06em;margin:10px 2px 0}
+@media (max-width:900px){.js .shelf-wrap{grid-template-columns:1fr;padding:18px 14px}.shelf{min-height:270px}.tape{height:230px!important;width:38px}.cover{min-height:0}.cover h3{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.tape,.cover.swap{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -668,7 +731,7 @@ details.more{margin-top:14px}
     <p class="eyebrow"><span class="ev-tag">E7</span>Linha do tempo do semestre</p>
     <h2>O combinado e o entregue.</h2>
     <div class="tlhead"><span>data</span><span>Combinado com o professor</span><span>Entregue</span></div>
-    <div class="tl">
+    <div class="tl"><div class="tl-fill" aria-hidden="true"><i></i></div>
       <div class="ev"><div class="d">14/09</div>
         <div class="col off"><b>Adiado</b>Apresentar as tarefas 1 a 3 na aula seguinte (Erik em viagem).</div>
         <div class="col off"><b>—</b>Sem apresentação.</div></div>
@@ -726,6 +789,8 @@ details.more{margin-top:14px}
     <p class="eyebrow"><span class="ev-tag">E9</span>Entregas</p>
     <h2>O dossiê completo.</h2>
     <p class="lede">Cada tarefa da LEAS com o material original, para quem quiser conferir.</p>
+    <div class="explorer"><div class="explorer-bar"><i></i><i></i><i></i><span class="xpath">~/leas-2026.2/<b>entregas</b></span><span class="n" id="exp-n">0 itens</span></div>
+    <div class="shelf-wrap"><div class="cover" id="cover"></div><div><div class="shelf" id="shelf" role="tablist" aria-label="Entregas da LEAS"></div><p class="shelf-hint">← escolha uma fita para ver a entrega</p></div></div>
     <div class="deliv">
       <div class="dv"><span class="dcode">T1 · ago</span><h3>Avaliação de artefatos no NFDIxCS</h3><p>O processo do ICSA 2024, do setup à decisão com selos.</p><div class="k"><a href="assets/entregas/t1-nfdixcs-icsa2024.pdf" target="_blank" rel="noopener">PDF ↗</a></div></div>
       <div class="dv"><span class="dcode">T2 · set</span><h3>Community Expectations for Research Artifacts</h3><p>ICSE 2020: o que comitês e autores esperam de um artefato. Apresentado em 21/09.</p><div class="k"><a href="assets/entregas/t4-slides-community-expectations.pdf" target="_blank" rel="noopener">slides ↗</a></div></div>
@@ -739,6 +804,7 @@ details.more{margin-top:14px}
       <div class="dv"><span class="dcode">T9 e T10 · out–nov</span><h3>Relatório de robustez das LLMs</h3><p>Relatório de 24 páginas: versão do modelo × esforço, tabela T7 × T8 × selos oficiais e verificação de cada evidência. Entregue também na tarefa reservada a entregas atrasadas.</p><div class="k"><a href="assets/entregas/t8-relatorio-robustez-llms.pdf" target="_blank" rel="noopener">PDF ↗</a></div></div>
       <div class="dv"><span class="stamp">entregue</span><span class="dcode">T11 · 07/12</span><h3>Este site, com vídeo</h3><p>O portfólio do semestre e o vídeo de 2:55 no topo, feito com Python, edge-tts e FFmpeg.</p><div class="k"><a href="#topo">você está aqui</a></div></div>
       <div class="dv"><span class="stamp">4 selos</span><span class="dcode">CTA · dez</span><h3>WebTrap no SBSeg 2027 LEAS</h3><p>Autor do artefato sorteado: fork, README no modelo do CTA, correção do Commix e testes. O Revisor A concedeu os 4 selos. Também avaliei dois artefatos como revisor.</p><div class="k"><a href="https://github.com/Erik-Fontella/webtrap-sbseg26" target="_blank" rel="noopener">fork ↗</a><a href="https://github.com/Erik-Fontella/webtrap-sbseg26/releases/tag/v1.1-cta" target="_blank" rel="noopener">v1.1-cta ↗</a></div></div>
+    </div>
     </div>
   </div>
 </section>
@@ -846,7 +912,64 @@ details.more{margin-top:14px}
 (function(){
   const a=document.querySelector('.ttyline'), c=a.querySelector('.cmd'), t=c.dataset.t;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.textContent=t;a.classList.add('done');return;}
-  let i=0; setTimeout(function step(){ c.textContent=t.slice(0,++i); if(i<t.length) setTimeout(step,28); else setTimeout(()=>a.classList.add('done'),250); },700);
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  (async function loop(){
+    await wait(600);
+    for(;;){
+      for(let i=1;i<=t.length;i++){ c.textContent=t.slice(0,i); await wait(30); }
+      await wait(250); a.classList.add('done');
+      await wait(3800); a.classList.remove('done'); await wait(450);
+      for(let i=t.length;i>=0;i--){ c.textContent=t.slice(0,i); await wait(12); }
+      await wait(700);
+    }
+  })();
+})();
+</script>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // linha do tempo
+  const tl=document.querySelector('.tl'), fill=tl.querySelector('.tl-fill'), evs=[...tl.querySelectorAll('.ev')];
+  function path(){
+    const r=tl.getBoundingClientRect(), mid=innerHeight*0.62;
+    const h=Math.max(0,Math.min(r.height-16, mid-r.top-8));
+    fill.style.height=h+'px';
+    evs.forEach(ev=>ev.classList.toggle('reach', ev.getBoundingClientRect().top+6<mid || reduce));
+  }
+  addEventListener('scroll',path,{passive:true}); addEventListener('resize',path); path();
+  // dossiê
+  const ex=document.querySelector('.explorer'), dvs=[...ex.querySelectorAll('.dv')], cnt=document.getElementById('exp-n');
+  dvs.forEach((d,i)=>d.style.transitionDelay=(reduce?0:i*70)+'ms');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect(); ex.classList.add('open'); setTimeout(()=>dvs.forEach(d=>d.style.transitionDelay='0ms'), dvs.length*70+500);
+    let k=0; const tick=()=>{ cnt.textContent=(++k)+(k===1?' item':' itens'); if(k<dvs.length) setTimeout(tick,reduce?0:70); }; tick(); }),{threshold:.15});
+  io.observe(ex);
+})();
+</script>
+<script>
+(function(){
+  const pal=[['#0E9F8E','#F1FFFC'],['#14201E','#2DD4BF'],['#B4321F','#FFF1EC'],['#E8A33D','#2A1A00'],['#2563EB','#EEF4FF'],['#F6EFE0','#14201E']];
+  const dvs=[...document.querySelectorAll('.explorer .dv')], shelf=document.getElementById('shelf'), cover=document.getElementById('cover');
+  if(!shelf) return;
+  const items=dvs.map(d=>({code:d.querySelector('.dcode').textContent.trim(),title:d.querySelector('h3').textContent.trim(),desc:d.querySelector('p').innerHTML,links:d.querySelector('.k').innerHTML,stamp:d.querySelector('.stamp')?d.querySelector('.stamp').textContent:''}));
+  function show(i,anim){
+    const it=items[i], c=pal[i%pal.length], c2=pal[(i+1)%pal.length][0], c3=pal[(i+2)%pal.length][0];
+    cover.style.setProperty('--c1',c[0]==='#F6EFE0'?'#0B7A6E':c[0]); cover.style.setProperty('--c2',c2); cover.style.setProperty('--c3',c3);
+    cover.innerHTML=(it.stamp?'<span class="stamp">'+it.stamp+'</span>':'')+'<span class="lbl">'+it.code+'</span><h3>'+it.title+'</h3><p>'+it.desc+'</p><div class="k">'+it.links+'</div><span class="no" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>';
+    [...shelf.children].forEach((t,j)=>{t.classList.toggle('sel',j===i);t.setAttribute('aria-selected',j===i)});
+    if(anim){cover.classList.remove('swap');void cover.offsetWidth;cover.classList.add('swap');}
+  }
+  items.forEach((it,i)=>{
+    const b=document.createElement('button'); const c=pal[i%pal.length];
+    b.className='tape'; b.type='button'; b.setAttribute('role','tab'); b.style.setProperty('--bg',c[0]); b.style.setProperty('--fg',c[1]);
+    const short=it.code.split('·')[0].trim();
+    b.innerHTML='<span class="sp"><em>'+it.title+'</em></span><span class="tag">'+short.replace(' e ','·')+'</span>';
+    b.title=it.code+' — '+it.title;
+    b.addEventListener('click',()=>show(i,true));
+    b.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n=(i+(e.key==='ArrowRight'?1:-1)+items.length)%items.length; shelf.children[n].focus(); show(n,true); e.preventDefault(); } });
+    shelf.appendChild(b);
+  });
+  show(0,false);
 })();
 </script>
 </body>
