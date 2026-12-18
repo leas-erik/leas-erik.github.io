@@ -193,7 +193,6 @@ footer a{color:#B8C0CC}
   .tbl{font-size:13px}.tbl th,.tbl td{padding:8px 6px}
   .split > *{min-width:0}
   footer .wrap{grid-template-columns:1fr}
-  nav a.l{display:none}
   .pipe{overflow-x:auto;padding:18px}
   .pipe svg{min-width:760px}
 }
@@ -270,19 +269,61 @@ footer a{color:#B8C0CC}
 .erros code{font-size:12px}
 .sev{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:0 6px;margin-right:4px}
 .sev.a{background:#FDE7E3;color:#B4321F}
+
+/* navegação: menu, seção atual, voltar ao topo, celular */
+nav .links{display:flex;align-items:center;gap:20px}
+nav a.l{position:relative;padding:6px 0}
+nav a.l.on{color:#fff}
+nav a.l.on:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--blue-l)}
+nav a.l.gh{color:#8A93A3;font-weight:500}
+.menu-btn{display:none;background:none;border:1px solid var(--nightline);color:#F1F5F9;border-radius:10px;font-size:20px;line-height:1;padding:6px 10px;cursor:pointer}
+section[id],header[id]{scroll-margin-top:72px}
+.totop{position:fixed;right:20px;bottom:20px;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;font:800 20px/1 var(--mono);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+/* resumo de 30 segundos */
+#resumo{padding:56px 0}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.resumo a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:border-color .15s,transform .15s}
+.resumo a:hover{border-color:var(--blue);transform:translateY(-2px)}
+.resumo .k2{font:700 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-d)}
+.resumo b{display:block;font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
+.resumo p{color:var(--muted);font-size:14.5px;line-height:1.45}
+.resumo .go{display:block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--blue-d)}
+/* CTA */
+.cta-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+/* seções recolhidas */
+details.more{margin-top:14px}
+.leas details.more .in{padding-top:4px}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  nav .wrap{overflow:visible}
+  nav .links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--night);border-bottom:1px solid var(--nightline);padding:8px 24px 14px}
+  nav .links.open{display:flex}
+  nav .links a.l{display:block;padding:12px 0;border-top:1px solid var(--nightline)}
+  nav a.l.on:after{display:none}
+  nav .links a.l.on{color:var(--blue-l)}
+  .resumo,.cta-steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.resumo,.cta-steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav>
   <div class="wrap">
     <a class="brand" href="#topo"><span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--blue);color:#fff;font:800 12px var(--mono)">A</span>Portfólio <span style="color:#8A93A3;font-weight:600">· LEAS</span></a>
-    <a class="l" href="#conferencias">Conferências</a>
-    <a class="l" href="#gitexpert">GitExpert Check</a>
-    <a class="l" href="#processos">Processos</a>
-    <a class="l" href="#llms">LLMs avaliadoras</a>
-    <a class="l" href="#linha">Linha do tempo</a>
-    <a class="l" href="#entregas">Entregas</a>
-    <a class="cta" href="https://github.com/Erik-Fontella/git-exposure-check" target="_blank" rel="noopener">Código</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">☰</button>
+    <div class="links" id="menu">
+      <a class="l" href="#resumo">Resumo</a>
+      <a class="l" href="#conferencias">Conferências</a>
+      <a class="l" href="#gitexpert">GitExpert</a>
+      <a class="l" href="#processos">Processos</a>
+      <a class="l" href="#llms">LLMs</a>
+      <a class="l" href="#erros">Erros</a>
+      <a class="l" href="#cta">CTA</a>
+      <a class="l" href="#linha">Linha do tempo</a>
+      <a class="l" href="#entregas">Entregas</a>
+      <a class="l gh" href="https://github.com/Erik-Fontella/git-exposure-check" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
   </div>
 </nav>
 
@@ -318,6 +359,21 @@ footer a{color:#B8C0CC}
     </div>
   </div>
 </header>
+
+
+<!-- RESUMO -->
+<section id="resumo">
+  <div class="wrap">
+    <p class="eyebrow">Resumo em 30 segundos</p>
+    <h2>O semestre em quatro entregas.</h2>
+    <div class="resumo">
+      <a href="#gitexpert"><span class="k2">T1–T3 · ago–set</span><b>32 testes</b><p>GitExpert Check: acha segredos antes do <code>git push</code>.</p><span class="go">ver o GitExpert →</span></a>
+      <a href="#processos"><span class="k2">T6 · set</span><b>3 processos</b><p>NFDIxCS preserva, USENIX executa, ACM busca consenso.</p><span class="go">ver a comparação →</span></a>
+      <a href="#llms"><span class="k2">T7–T8 · set–nov</span><b>18 de 18</b><p>LLMs acertam o selo, mas a evidência falha: 47 erros catalogados.</p><span class="go">ver LLMs e erros →</span></a>
+      <a href="#cta"><span class="k2">CTA · dez</span><b>4 selos</b><p>WebTrap: corrigido no fork, com testes, aprovado pelo revisor.</p><span class="go">ver o CTA →</span></a>
+    </div>
+  </div>
+</section>
 
 <!-- PROBLEMA -->
 <section id="problema">
@@ -486,6 +542,8 @@ footer a{color:#B8C0CC}
         <p class="src" style="color:#8A93A3">catálogo D1–D11 (T7) e N1–N6 (T8), cada um verificado no commit 53d46b1</p>
       </div>
       <div class="card">
+        <h3>Selos dados por configuração</h3><p>Todas atribuíram F e R, menos o GPT-5.6 Luna, que não conseguiu executar sem rede.</p>
+        <details class="more"><summary>ver a tabela</summary><div class="in">
         <table class="tbl">
           <tr><th>Configuração</th><th><abbr title="Selo Funcional (SBRC 2026)" style="text-decoration:underline dotted;cursor:help">F</abbr></th><th><abbr title="Selo Reprodutível (SBRC 2026)" style="text-decoration:underline dotted;cursor:help">R</abbr></th><th>Execução</th></tr>
           <tr><td>Opus 5.5 alto · T7</td><td class="yes"><span class="stamp">atribuir</span></td><td class="yes"><span class="stamp">atribuir</span></td><td>completa, Ubuntu</td></tr>
@@ -497,7 +555,7 @@ footer a{color:#B8C0CC}
           <tr><td>GPT-5.6 Luna · T7</td><td style="color:#FFB4A8;font-weight:700">negar</td><td style="color:#FFB4A8;font-weight:700">negar</td><td class="na">sem rede</td></tr>
           <tr><td>GPT-OSS 120B médio · T8</td><td class="yes"><span class="stamp">atribuir</span></td><td class="yes"><span class="stamp">atribuir</span></td><td class="na">não tentou</td></tr>
         </table>
-        <p class="src" style="color:#9BA6B8;margin-top:14px"><b style="color:#F1F5F9">Legenda dos selos (SBRC 2026):</b> <code style="color:var(--blue-l)">F</code> = Funcional (executa sem erros críticos) · <code style="color:var(--blue-l)">R</code> = Reprodutível (resultados principais replicados). O comitê atribuiu ambos ao artefato.</p>
+        <p class="src" style="color:#9BA6B8;margin-top:14px"><b style="color:#F1F5F9">Legenda dos selos (SBRC 2026):</b> <code style="color:var(--blue-l)">F</code> = Funcional (executa sem erros críticos) · <code style="color:var(--blue-l)">R</code> = Reprodutível (resultados principais replicados). O comitê atribuiu ambos ao artefato.</p></div></details>
       </div>
     </div>
     <div class="grid3">
@@ -524,20 +582,22 @@ footer a{color:#B8C0CC}
           <li><b>A1.2</b> README cita o rustup, mas sem o comando.</li>
           <li><b>A1.3</b> <code>Cargo.lock</code> fora do repositório: versões podem mudar.</li>
           <li><b>A1.4</b> Diz que não precisa de <code>sudo</code>, mas usa <code>sudo apt</code>.</li>
-          <li><b>A2.1</b> README chama o CSV por um nome que o código não gera.</li>
-          <li><b>A2.2</b> Cita função e arquivos que não existem.</li>
-          <li><b>A2.3</b> 5 crates do <code>Cargo.toml</code> faltam no README.</li>
-          <li><b>A2.4</b> README lista a crate <code>aes</code>, que não está no <code>Cargo.toml</code>.</li>
-          <li><b>A2.5</b> <code>.gitignore</code> só ignora o nome antigo do CSV.</li>
-          <li><b>A3.1</b> <code>analyze.py results/*.csv</code> do README falha: aceita 1 arquivo.</li>
-          <li><b>A3.2</b> O “[n.s.]” da R3 é texto fixo, não um teste estatístico.</li>
-          <li><b>A3.3</b> Script procura uma coluna que não existe no CSV.</li>
-          <li><b>A3.4</b> Tabela <code>.tex</code> gravada sem codificação definida.</li>
-          <li><b>A4.1</b> A Tabela 4 do artigo não é gerada pelo artefato.</li>
-          <li><b>A4.2</b> Overhead de setup dá 7,11×, não 6,48× como no artigo.</li>
-          <li><b>A4.3</b> Tempos acima do README (73–83 min, não 30–60).</li>
-          <li><b>A5.1</b> No Windows, <code>analyze.py</code> quebra com <code>UnicodeEncodeError</code>.</li>
         </ol>
+        <details class="more"><summary>ver os outros 13</summary><div class="in"><ol>
+            <li><b>A2.1</b> README chama o CSV por um nome que o código não gera.</li>
+            <li><b>A2.2</b> Cita função e arquivos que não existem.</li>
+            <li><b>A2.3</b> 5 crates do <code>Cargo.toml</code> faltam no README.</li>
+            <li><b>A2.4</b> README lista a crate <code>aes</code>, que não está no <code>Cargo.toml</code>.</li>
+            <li><b>A2.5</b> <code>.gitignore</code> só ignora o nome antigo do CSV.</li>
+            <li><b>A3.1</b> <code>analyze.py results/*.csv</code> do README falha: aceita 1 arquivo.</li>
+            <li><b>A3.2</b> O “[n.s.]” da R3 é texto fixo, não um teste estatístico.</li>
+            <li><b>A3.3</b> Script procura uma coluna que não existe no CSV.</li>
+            <li><b>A3.4</b> Tabela <code>.tex</code> gravada sem codificação definida.</li>
+            <li><b>A4.1</b> A Tabela 4 do artigo não é gerada pelo artefato.</li>
+            <li><b>A4.2</b> Overhead de setup dá 7,11×, não 6,48× como no artigo.</li>
+            <li><b>A4.3</b> Tempos acima do README (73–83 min, não 30–60).</li>
+            <li><b>A5.1</b> No Windows, <code>analyze.py</code> quebra com <code>UnicodeEncodeError</code>.</li>
+          </ol></div></details>
       </div>
       <div class="card">
         <div class="big">23</div><h3>Erros das LLMs</h3>
@@ -564,6 +624,22 @@ footer a{color:#B8C0CC}
       </div>
     </div>
     <div class="btns" style="margin-top:22px"><a class="btn p" href="assets/entregas/t8-dossie-erros.pdf" target="_blank" rel="noopener">Dossiê de erros com evidências, arquivo e linha (PDF) ↗</a></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="leas">
+  <div class="wrap">
+    <p class="eyebrow"><span class="ev-tag">E6c</span>CTA · SBSeg 2027 LEAS</p>
+    <h2>Do outro lado: autor e revisor de artefatos.</h2>
+    <p class="lede" style="color:#B8C0CC">Na simulação do SBSeg 2027, o Erik foi autor do artefato sorteado, o WebTrap (honeypot web que detecta ataques HTTP com aprendizado de máquina), e revisor de dois artefatos de colegas.</p>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><div class="big" style="color:var(--blue-l)">500 → ok</div><h3>Erro corrigido no fork</h3><p>A IA do CTA mostrou que o Commix derrubava o servidor ao enviar o corpo fragmentado. A versão v1.1-cta aceita esse formato.</p></div>
+      <div class="card"><div class="big" style="color:var(--blue-l)">11</div><h3>testes automatizados</h3><p>Mais um script que calcula a taxa de detecção direto do log, com o critério do artigo.</p></div>
+      <div class="card"><div class="big" style="color:var(--blue-l)">4 selos</div><h3>concedidos pelo Revisor A</h3><p>D, F, S e R. As Tabelas 1 e 3 do artigo saíram idênticas na execução dele.</p></div>
+    </div>
+    <p style="color:#B8C0CC;margin-top:18px;max-width:820px">Como revisor, ele enviou dois pareceres com execução registrada. Os detalhes ficam no CTA, que é confidencial.</p>
+    <div class="btns" style="margin-top:22px"><a class="btn p" href="https://github.com/Erik-Fontella/webtrap-sbseg26" target="_blank" rel="noopener">Fork do WebTrap ↗</a><a class="btn g" href="https://github.com/Erik-Fontella/webtrap-sbseg26/releases/tag/v1.1-cta" target="_blank" rel="noopener">Versão v1.1-cta ↗</a></div>
   </div>
 </section>
 
@@ -663,7 +739,23 @@ footer a{color:#B8C0CC}
   </div>
 </footer>
 
+<button class="totop" type="button" aria-label="Voltar ao topo">↑</button>
 <script>
+(function(){
+  const links=[...document.querySelectorAll('nav a.l[href^="#"]')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const top=document.querySelector('.totop'), menu=document.getElementById('menu'), mb=document.querySelector('.menu-btn');
+  function spy(){
+    const y=window.scrollY+90; let cur=null;
+    secs.forEach(sec=>{ if(sec.offsetTop<=y) cur=sec.id; });
+    links.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+cur));
+    top.classList.toggle('show', window.scrollY>900);
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+  top.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+  mb.addEventListener('click', ()=>{ const o=menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent=o?'✕':'☰'; });
+  links.forEach(a=>a.addEventListener('click', ()=>{ menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.textContent='☰'; }));
+})();
 (function(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return;
