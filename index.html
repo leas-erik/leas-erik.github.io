@@ -305,6 +305,21 @@ details.more{margin-top:14px}
   .resumo,.cta-steps{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){.resumo,.cta-steps{grid-template-columns:1fr}}
+
+/* linha de terminal sob o título */
+.ttyline{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding:10px 16px;border-radius:12px;background:#0B0B0D;border:1px solid var(--nightline);text-decoration:none;font:500 14px/1.4 var(--mono);color:#CBD5E1;position:relative;z-index:1;transition:border-color .2s}
+.ttyline:hover{border-color:var(--blue)}
+.ttyline .pr{color:var(--blue-l)}
+.ttyline .cmd{color:#F1F5F9}
+.ttyline .cur{display:inline-block;width:8px;height:15px;background:var(--blue-l);animation:blink 1s steps(1) infinite;vertical-align:-2px;margin-left:2px}
+.ttyline.done .cur{display:none}
+@keyframes blink{50%{opacity:0}}
+.ttyline .sl{display:inline-flex;align-items:center;gap:6px;margin-left:4px}
+.ttyline .sl i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--mono);color:#0B0B0D;background:var(--blue-l);transform:scale(0);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.ttyline .sl b{color:var(--blue-l);margin-left:4px;opacity:0;transition:opacity .4s}
+.ttyline.done .sl i{transform:scale(1);opacity:1}
+.ttyline.done .sl i:nth-child(2){transition-delay:.12s}.ttyline.done .sl i:nth-child(3){transition-delay:.24s}.ttyline.done .sl i:nth-child(4){transition-delay:.36s}
+.ttyline.done .sl b{opacity:1;transition-delay:.55s}
 </style>
 </head>
 <body>
@@ -340,6 +355,10 @@ details.more{margin-top:14px}
     <p class="eyebrow">LEAS 2026.2 · Unipampa · Erik Fontella e André Medeiros</p>
     <h1>Artefato bom é o que <span>outra pessoa consegue rodar.</span></h1>
     <p class="lede">Um semestre avaliando artefatos de software: estudamos como as conferências avaliam, construímos ferramentas de segurança com IA e colocamos LLMs no papel de avaliadoras. Inclusive do nosso próprio código.</p>
+    <a class="ttyline" href="#cta" aria-label="CTA: WebTrap v1.1-cta recebeu os 4 selos do Revisor A">
+      <span><span class="pr">$ </span><span class="cmd" data-t="cta · WebTrap v1.1-cta · parecer do Revisor A"></span><span class="cur"></span></span>
+      <span class="sl"><i>D</i><i>F</i><i>S</i><i>R</i><b>4 selos</b></span>
+    </a>
     <div class="hero-grid">
       <div>
         <div class="video" id="video">
@@ -821,6 +840,13 @@ details.more{margin-top:14px}
   });
   fixBtn.addEventListener('click', ()=>{ state.fixed=!state.fixed; renderTerm(); });
   renderTerm();
+})();
+</script>
+<script>
+(function(){
+  const a=document.querySelector('.ttyline'), c=a.querySelector('.cmd'), t=c.dataset.t;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.textContent=t;a.classList.add('done');return;}
+  let i=0; setTimeout(function step(){ c.textContent=t.slice(0,++i); if(i<t.length) setTimeout(step,28); else setTimeout(()=>a.classList.add('done'),250); },700);
 })();
 </script>
 </body>
