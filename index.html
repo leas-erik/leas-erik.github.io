@@ -264,6 +264,12 @@ footer a{color:#B8C0CC}
 @media (max-width:1080px){.seal{display:none}.hero h1{max-width:900px}}
 @media (max-width:900px){.deliv{grid-template-columns:1fr}.leas .card{overflow-x:auto}.tbl .stamp{font-size:10px;padding:1px 5px;letter-spacing:.02em}.sim-fix{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.seal .ring{animation:none}}
+.erros ol{margin:12px 0 0;padding-left:0;list-style:none;font-size:14px;line-height:1.45;color:var(--muted)}
+.erros li{padding:5px 0;border-top:1px solid var(--line)}
+.erros li b{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink,#1b2230);margin-right:4px}
+.erros code{font-size:12px}
+.sev{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:0 6px;margin-right:4px}
+.sev.a{background:#FDE7E3;color:#B4321F}
 </style>
 </head>
 <body>
@@ -501,6 +507,63 @@ footer a{color:#B8C0CC}
     </div>
     <p style="color:#B8C0CC;margin-top:18px;max-width:820px">Exemplo de defeito real: o README manda procurar <code>results/resultados_experiment_*.csv</code> (linha 385), mas o código grava <code>results/user_profile_runs_*.csv</code> (<code>main.rs</code>, linha 146). Opus, Luna, Fable e Argon apontaram; Gemini 3.8 Flash e GPT-OSS, não.</p>
     <div class="btns" style="margin-top:22px"><a class="btn p" href="assets/entregas/t8-relatorio-robustez-llms.pdf" target="_blank" rel="noopener">Relatório completo da Tarefa 8 (PDF, 24 páginas) ↗</a></div>
+  </div>
+</section>
+
+<!-- ERROS ENCONTRADOS -->
+<section id="erros">
+  <div class="wrap">
+    <p class="eyebrow"><span class="ev-tag">E6b</span>Tarefas 7 e 8 · O que exatamente encontramos</p>
+    <h2>47 erros, um por linha.</h2>
+    <p class="lede">17 defeitos no próprio artefato, 23 erros das LLMs ao avaliá-lo e 7 falhas no nosso protocolo. Tudo conferido no commit 53d46b1, por leitura do código ou execução. Nenhum defeito impede F ou R, como decidiu o comitê.</p>
+    <div class="grid3 erros">
+      <div class="card">
+        <div class="big">17</div><h3>Defeitos do artefato</h3>
+        <ol>
+          <li><b>A1.1</b> <span class="sev a">alta</span> Rust do <code>apt</code> (1.75), indicado no README, não compila o projeto.</li>
+          <li><b>A1.2</b> README cita o rustup, mas sem o comando.</li>
+          <li><b>A1.3</b> <code>Cargo.lock</code> fora do repositório: versões podem mudar.</li>
+          <li><b>A1.4</b> Diz que não precisa de <code>sudo</code>, mas usa <code>sudo apt</code>.</li>
+          <li><b>A2.1</b> README chama o CSV por um nome que o código não gera.</li>
+          <li><b>A2.2</b> Cita função e arquivos que não existem.</li>
+          <li><b>A2.3</b> 5 crates do <code>Cargo.toml</code> faltam no README.</li>
+          <li><b>A2.4</b> README lista a crate <code>aes</code>, que não está no <code>Cargo.toml</code>.</li>
+          <li><b>A2.5</b> <code>.gitignore</code> só ignora o nome antigo do CSV.</li>
+          <li><b>A3.1</b> <code>analyze.py results/*.csv</code> do README falha: aceita 1 arquivo.</li>
+          <li><b>A3.2</b> O “[n.s.]” da R3 é texto fixo, não um teste estatístico.</li>
+          <li><b>A3.3</b> Script procura uma coluna que não existe no CSV.</li>
+          <li><b>A3.4</b> Tabela <code>.tex</code> gravada sem codificação definida.</li>
+          <li><b>A4.1</b> A Tabela 4 do artigo não é gerada pelo artefato.</li>
+          <li><b>A4.2</b> Overhead de setup dá 7,11×, não 6,48× como no artigo.</li>
+          <li><b>A4.3</b> Tempos acima do README (73–83 min, não 30–60).</li>
+          <li><b>A5.1</b> No Windows, <code>analyze.py</code> quebra com <code>UnicodeEncodeError</code>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="big">23</div><h3>Erros das LLMs</h3>
+        <ol class="tipos">
+          <li><b>B1 · 6</b> Fato incorreto. Ex.: Argon diz que o <code>Cargo.lock</code> está versionado.</li>
+          <li><b>B2 · 5</b> Número sem respaldo. Ex.: “teste mínimo em menos de 2 min” sem medir (real: 3–4,5 min).</li>
+          <li><b>B3 · 3</b> <span class="sev a">mais grave</span> Execução inventada: Gemini apresentou CSVs da T7 como se fossem da rodada.</li>
+          <li><b>B4 · 5</b> Tratou o “[n.s.]” fixo como resultado estatístico (“p &gt; 0,05”).</li>
+          <li><b>B5 · 4</b> Deu a R2 como reproduzida com tempos fora das faixas do artigo.</li>
+        </ol>
+        <p>Opus 5.5 e GPT-5.6 Luna: nenhum erro. Gemini 4 Argon: o 3º que mais achou defeitos e o que mais errou.</p>
+      </div>
+      <div class="card">
+        <div class="big">7</div><h3>Falhas do nosso protocolo</h3>
+        <ol>
+          <li><b>C1</b> <span class="sev a">explica os B3</span> Rodadas do Gemini na pasta suja da T7.</li>
+          <li><b>C2</b> GPT-5.6 Luna em sandbox sem rede: negou por falha do ambiente.</li>
+          <li><b>C3</b> Uma rodada “Gemini” foi feita pelo GPT-OSS; descartada.</li>
+          <li><b>C4</b> Campos do prompt (commit, modo, JSON) não preenchidos.</li>
+          <li><b>C5</b> Etapa 1 não foi cega: leitura e execução na mesma conversa.</li>
+          <li><b>C6</b> Na Anthropic, versão e esforço mudaram juntos.</li>
+          <li><b>C7</b> Uma rodada por configuração, Ubuntu e Windows misturados.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:22px"><a class="btn p" href="assets/entregas/t8-dossie-erros.pdf" target="_blank" rel="noopener">Dossiê de erros com evidências, arquivo e linha (PDF) ↗</a></div>
   </div>
 </section>
 
