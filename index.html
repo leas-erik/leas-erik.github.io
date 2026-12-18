@@ -370,15 +370,15 @@ details.more{margin-top:14px}
 .cover .no{position:absolute;right:20px;bottom:-18px;font:800 120px/1 'Plus Jakarta Sans',sans-serif;color:rgba(20,32,30,.05);pointer-events:none}
 .cover.swap{animation:coverIn .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes coverIn{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
-.shelf{position:relative;display:flex;align-items:flex-end;gap:5px;padding:10px 12px 0;overflow-x:auto;overflow-y:visible;border-bottom:14px solid #B98A5A;border-radius:4px;background:linear-gradient(#ECE8DD,#E5DFD1);min-height:360px;box-shadow:inset 0 -6px 12px rgba(0,0,0,.06)}
+.shelf{position:relative;display:flex;align-items:flex-end;gap:4px;padding:10px 12px 0;overflow-x:auto;overflow-y:visible;border-bottom:14px solid #B98A5A;border-radius:4px;background:linear-gradient(#ECE8DD,#E5DFD1);min-height:360px;box-shadow:inset 0 -6px 12px rgba(0,0,0,.06)}
 .shelf:after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:4px;background:#8E6640}
-.tape{flex:0 0 auto;width:39px;height:300px;border:0;border-radius:4px 4px 2px 2px;cursor:pointer;position:relative;background:var(--bg);color:var(--fg);box-shadow:inset 3px 0 0 rgba(255,255,255,.18),inset -3px 0 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:0;font:inherit}
+.tape{flex:1 1 36px;min-width:30px;max-width:40px;width:36px;height:300px;border:0;border-radius:4px 4px 2px 2px;cursor:pointer;position:relative;background:var(--bg);color:var(--fg);box-shadow:inset 3px 0 0 rgba(255,255,255,.18),inset -3px 0 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:0;font:inherit}
 .tape:nth-child(3n){height:282px}.tape:nth-child(4n+1){height:292px}
 .tape:hover,.tape:focus-visible{transform:translateY(-14px);outline:none}
 .tape.sel{transform:translateY(-26px)}
 .tape .sp{position:absolute;inset:14px 0 40px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:flex-start;white-space:nowrap;overflow:hidden}
 .tape .sp em{font-style:normal;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;max-height:100%}
-.tape .tag{position:absolute;left:6px;right:6px;bottom:10px;height:22px;border-radius:3px;background:rgba(255,255,255,.85);color:#14201E;font:800 10px/22px var(--mono);text-align:center}
+.tape .tag{position:absolute;left:4px;right:4px;bottom:10px;height:22px;border-radius:3px;background:rgba(255,255,255,.85);color:#14201E;font:800 9.5px/22px var(--mono);letter-spacing:-.02em;text-align:center;overflow:hidden}
 .shelf-wrap>*{min-width:0}
 .shelf-hint{font:600 12px var(--mono);color:var(--soft);letter-spacing:.06em;margin:10px 2px 0}
 @media (max-width:900px){.js .shelf-wrap{grid-template-columns:1fr;padding:18px 14px}.shelf{min-height:270px}.tape{height:230px!important;width:38px}.cover{min-height:0}.cover h3{font-size:22px}}
@@ -800,9 +800,10 @@ details.more{margin-top:14px}
       <div class="dv"><span class="stamp">entregue</span><span class="dcode">T6 · 25/09</span><h3>Três processos comparados</h3><p>NFDIxCS, USENIX e ACM, com fluxogramas e tabela.</p><div class="k"><a href="assets/entregas/t6-comparacao-processos.pdf" target="_blank" rel="noopener">PDF ↗</a></div></div>
       <div class="dv"><span class="dcode">T7 · set–out</span><h3>Três LLMs avaliando o mesmo artefato</h3><p>Claude, Gemini e GPT com versões registradas: 8 de 12 decisões iguais ao comitê.</p><div class="k"><a href="assets/entregas/t8-tabela-t7-t8.md" target="_blank" rel="noopener">tabela T7 × T8</a></div></div>
       <div class="dv"><span class="dcode">T8 · material bruto</span><h3>Protocolo e pareceres do Gemini e do GPT</h3><p>Configuração do experimento, prompt da etapa 1 e os quatro pareceres.</p><div class="k"><a href="assets/entregas/t8-protocolo.md" target="_blank" rel="noopener">protocolo</a><a href="assets/entregas/t8-prompt-etapa1.md" target="_blank" rel="noopener">prompt</a><a href="assets/entregas/t8-avaliacoes.zip">pareceres .zip</a></div></div>
-      <div class="dv"><span class="stamp">entregue</span><span class="dcode">T8 · nov</span><h3>LLMs avaliando um artefato científico</h3><p>Slides de André e Erik: provedores (T7) × versão e esforço (T8), defeitos achados por configuração e conclusões.</p><div class="k"><a href="assets/entregas/t7-t8-slides-llms.pdf" target="_blank" rel="noopener">slides ↗</a></div></div>
+      <div class="dv"><span class="stamp">entregue</span><span class="dcode">T8 · nov</span><h3>LLMs avaliando um artefato científico</h3><p>Slides de André e Erik: provedores (T7) × versão e esforço (T8), defeitos achados por configuração e conclusões.</p><div class="k"><a href="assets/entregas/t7-t8-slides-llms.pdf" target="_blank" rel="noopener">slides da apresentação ↗</a><a href="assets/entregas/t8-dossie-erros.pdf" target="_blank" rel="noopener">47 erros ↗</a></div></div>
       <div class="dv"><span class="dcode">T9 e T10 · out–nov</span><h3>Relatório de robustez das LLMs</h3><p>Relatório de 24 páginas: versão do modelo × esforço, tabela T7 × T8 × selos oficiais e verificação de cada evidência. Entregue também na tarefa reservada a entregas atrasadas.</p><div class="k"><a href="assets/entregas/t8-relatorio-robustez-llms.pdf" target="_blank" rel="noopener">PDF ↗</a></div></div>
       <div class="dv"><span class="stamp">entregue</span><span class="dcode">T11 · 07/12</span><h3>Este site, com vídeo</h3><p>O portfólio do semestre e o vídeo de 2:55 no topo, feito com Python, edge-tts e FFmpeg.</p><div class="k"><a href="#topo">você está aqui</a></div></div>
+      <div class="dv"><span class="dcode">Erros · dez</span><h3>Dossiê dos 47 erros mapeados</h3><p>O que achamos nas tarefas 7 e 8: 17 defeitos do artefato, 23 erros das LLMs e 7 falhas do nosso protocolo, cada um com evidência, arquivo e linha.</p><div class="k"><a href="assets/entregas/t8-dossie-erros.pdf" target="_blank" rel="noopener">dossiê ↗</a><a href="#erros">lista no site</a></div></div>
       <div class="dv"><span class="stamp">4 selos</span><span class="dcode">CTA · dez</span><h3>WebTrap no SBSeg 2027 LEAS</h3><p>Autor do artefato sorteado: fork, README no modelo do CTA, correção do Commix e testes. O Revisor A concedeu os 4 selos. Também avaliei dois artefatos como revisor.</p><div class="k"><a href="https://github.com/Erik-Fontella/webtrap-sbseg26" target="_blank" rel="noopener">fork ↗</a><a href="https://github.com/Erik-Fontella/webtrap-sbseg26/releases/tag/v1.1-cta" target="_blank" rel="noopener">v1.1-cta ↗</a></div></div>
     </div>
     </div>
@@ -963,7 +964,7 @@ document.documentElement.classList.add('js');
     const b=document.createElement('button'); const c=pal[i%pal.length];
     b.className='tape'; b.type='button'; b.setAttribute('role','tab'); b.style.setProperty('--bg',c[0]); b.style.setProperty('--fg',c[1]);
     const short=it.code.split('·')[0].trim();
-    b.innerHTML='<span class="sp"><em>'+it.title+'</em></span><span class="tag">'+short.replace(' e ','·')+'</span>';
+    b.innerHTML='<span class="sp"><em>'+it.title+'</em></span><span class="tag">'+short.replace(' e T','·')+'</span>';
     b.title=it.code+' — '+it.title;
     b.addEventListener('click',()=>show(i,true));
     b.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n=(i+(e.key==='ArrowRight'?1:-1)+items.length)%items.length; shelf.children[n].focus(); show(n,true); e.preventDefault(); } });
